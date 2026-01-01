@@ -1,5 +1,5 @@
-aaa: 4030
+Alseny: 10030
+AA: 4820
+AA: 4820
 kadija: 3950
-mlkuviio: 2620
-aaa: 2550
-yyyy: 2450
+PLAYER: 3820

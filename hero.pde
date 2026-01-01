@@ -144,6 +144,7 @@ class Hero {
       for (Ghost g : game.ghosts) {
         g._speed = 1.0;
         g.isEaten = false;
+        g.hasBeenEatenThisCycle = false;
       }
     }
 }
