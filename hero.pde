@@ -125,24 +125,28 @@ class Hero {
 
   void checkCollection(Board board) {
     TypeCell cell = board.getTypeCell(_cellX, _cellY);
+    
     if (cell == TypeCell.DOT) {
-      score += SCORE_DOT;
-      soundEatFruit.play();
+      game.score += SCORE_DOT; // Accès au score via le chef d'orchestre
+      if (soundEatFruit != null) {
+          soundEatFruit.trigger();
+      }
       board.setCellType(_cellX, _cellY, TypeCell.EMPTY);
     } 
     else if (cell == TypeCell.SUPER_DOT) {
-      score += SCORE_SUPER_DOT;
+      game.score += SCORE_SUPER_DOT; // Accès au score via le chef d'orchestre
       board.setCellType(_cellX, _cellY, TypeCell.EMPTY);
       
-      isSuperMode = true;
-      superTimer = 600; 
+      game.isSuperMode = true; // Active le mode super dans Game
+      game.superTimer = 600;   // Définit le timer dans Game
       
-      for (Ghost g : ghosts) {
-        g._speed = 1.0;  
-        g.isEaten = false; 
+      // Accède à la liste des fantômes stockée dans Game
+      for (Ghost g : game.ghosts) {
+        g._speed = 1.0;
+        g.isEaten = false;
       }
     }
-  }
+}
 
   void respawn() {
     _cellX = _startX;

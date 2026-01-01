@@ -146,27 +146,27 @@ class Ghost {
 void chooseDirection(Board board) {
     if (_exitDelay > 0) return; // Ne bouge pas si le délai n'est pas expiré [cite: 144]
 
-    PVector target = new PVector(pacman._cellX, pacman._cellY); 
+    PVector target = new PVector(game.pacman._cellX, game.pacman._cellY); 
 
     // 1. Logique de ciblage selon le type ou l'état [cite: 159]
     if (_cellX >= 9 && _cellX <= 13 && _cellY >= 9 && _cellY <= 11) {
-        target = new PVector(11, 8); // Cible la sortie de la maison [cite: 159]
+        target = new PVector(11, 8); // Cible la sortie de la maison 
     } 
-    else if (!isSuperMode || isEaten) {
-        if (_type == 1) target = new PVector(pacman._cellX, pacman._cellY); // Blinky [cite: 160]
-        else if (_type == 2) target = new PVector(pacman._cellX + pacman._direction.x * 4, pacman._cellY + pacman._direction.y * 4); // Pinky [cite: 161]
-        else if (_type == 3) { // Inky [cite: 162]
-            if (dist(_cellX, _cellY, pacman._cellX, pacman._cellY) < 8) target = new PVector(1, 1);
-            else target = new PVector(pacman._cellX, pacman._cellY);
+    else if (!game.isSuperMode || isEaten) { // Utiliser aussi game.isSuperMode
+        if (_type == 1) target = new PVector(game.pacman._cellX, game.pacman._cellY);
+        else if (_type == 2) target = new PVector(game.pacman._cellX + game.pacman._direction.x * 4, game.pacman._cellY + game.pacman._direction.y * 4);
+        else if (_type == 3) {
+            if (dist(_cellX, _cellY, game.pacman._cellX, game.pacman._cellY) < 8) target = new PVector(1, 1);
+            else target = new PVector(game.pacman._cellX, game.pacman._cellY);
         }
-        else if (_type == 4) { // Clyde [cite: 164]
+        else if (_type == 4) {
             if (random(1) < 0.2) target = new PVector(random(board._nbCellsY), random(board._nbCellsX));
-            else target = new PVector(pacman._cellX, pacman._cellY);
+            else target = new PVector(game.pacman._cellX, game.pacman._cellY);
         }
     } 
     else {
-        // Mode fuite : cible le coin opposé à Pac-Man [cite: 166]
-        target = new PVector(board._nbCellsY - pacman._cellX, board._nbCellsX - pacman._cellY);
+        // Mode fuite
+        target = new PVector(board._nbCellsY - game.pacman._cellX, board._nbCellsX - game.pacman._cellY);
     }
 
     // 2. PROTECTION CRITIQUE : Limiter la cible aux dimensions du tableau
@@ -271,9 +271,8 @@ PVector findDijkstra(Board board, int targetX, int targetY) {
     pushStyle();
     
     // Détermination de la couleur du corps
-    if (isSuperMode && !hasBeenEatenThisCycle) {
-    // Affichage bleu/blanc clignotant 
-    if (superTimer < 120 && (superTimer / 10) % 2 == 0) {
+   if (game.isSuperMode && !hasBeenEatenThisCycle) {
+        if (game.superTimer < 120 && (game.superTimer / 10) % 2 == 0) {
             fill(255); 
         } else {
             fill(50, 50, 255);
@@ -287,7 +286,7 @@ PVector findDijkstra(Board board, int targetX, int targetY) {
     
     // Dessin des yeux qui regardent dans la direction
     // On met les pupilles en rouge si le corps clignote en blanc pour le contraste
-    if (isSuperMode && !isEaten && superTimer < 120 && (superTimer / 10) % 2 == 0) {
+    if (game.isSuperMode && !isEaten && game.superTimer < 120 && (game.superTimer / 10) % 2 == 0) {
         fill(255, 0, 0); 
     } else {
         fill(255);
