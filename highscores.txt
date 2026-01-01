@@ -1,0 +1,5 @@
+aaa: 4030
+kadija: 3950
+mlkuviio: 2620
+aaa: 2550
+yyyy: 2450
